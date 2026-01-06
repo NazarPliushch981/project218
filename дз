@@ -1,0 +1,177 @@
+using System;
+
+
+class MusicInstrument
+{
+    protected string name;
+    protected string description;
+    protected string history;
+
+
+    public MusicInstrument(string name, string description, string history)
+    {
+        this.name = name;
+        this.description = description;
+        this.history = history;
+    }
+
+
+    public virtual void Sound()
+    {
+        Console.WriteLine("Звук");
+    }
+
+
+    public void Show()
+    {
+        Console.WriteLine("Назва: " + name);
+    }
+
+
+    public void Desc()
+    {
+        Console.WriteLine("Опис: " + description);
+    }
+
+
+    public void History()
+    {
+        Console.WriteLine("Історія: " + history);
+    }
+}
+
+
+class Violin : MusicInstrument
+{
+    public Violin()
+        : base("Скрипка",
+               "Струнний інструмент",
+               "Старий інструмент")
+    {
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("Звук: пі-пі");
+    }
+}
+
+
+class Trombone : MusicInstrument
+{
+    public Trombone()
+        : base("Тромбон",
+               "Духовий інструмент",
+               "Звучить на оркестрах")
+    {
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("Звук: брум");
+    }
+}
+
+class Ukulele : MusicInstrument
+{
+    public Ukulele()
+        : base("Укулеле",
+               "Струнний інструмент",
+               "Популярний у веселій музиці")
+    {
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("Укулеле звучить: дзінь");
+    }
+}
+
+class Cello : MusicInstrument
+{
+    public Cello()
+        : base("Віолончель",
+               "Струнний інструмент",
+               "Звучить у класичній музиці")
+    {
+    }
+
+    public override void Sound()
+    {
+        Console.WriteLine("Віолончель звучить: вуу");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        MusicInstrument[] instruments =
+        {
+            new Violin(),
+            new Trombone(),
+            new Ukulele(),
+            new Cello()
+        };
+
+        foreach (MusicInstrument i in instruments)
+        {
+            i.Show();
+            i.Desc();
+            i.Sound();
+            i.History();
+            Console.WriteLine();
+        }
+    }
+}
+///////////////////////////////////////////////////
+
+using System;
+
+
+class Course
+{
+    public string Name { get; set; }
+    public int Duration { get; set; }
+
+    public Course(string name, int duration)
+    {
+        Name = name;
+        Duration = duration;
+    }
+
+    public override string ToString()
+    {
+        return "Курс: " + Name + ", тривалість: " + Duration + " годин";
+    }
+}
+
+class OnlineCourse : Course
+{
+    public string Platform { get; set; }
+
+    public OnlineCourse(string name, int duration, string platform)
+        : base(name, duration)
+    {
+        Platform = platform;
+    }
+
+    public override string ToString()
+    {
+        return "Онлайн-курс: " + Name +
+               ", тривалість: " + Duration +
+               " платформа: " + Platform;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Course course = new Course("Основи програмування", 40);
+        OnlineCourse onlineCourse = new OnlineCourse("C# для початківців", 50, "Udemy");
+
+        Console.WriteLine(course);
+        Console.WriteLine(onlineCourse);
+    }
+}
